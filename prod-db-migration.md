@@ -1,5 +1,7 @@
 Mark-Sage's-MacBook-Pro:OdeToFood marksage$ pwd
 /Users/marksage/idaho-guy/OdeToFood
+### Publish
+```
 Mark-Sage's-MacBook-Pro:OdeToFood marksage$ dotnet publish -o ./tmp/odetofood
 
 Mark-Sage's-MacBook-Pro:odetofood marksage$ pwd
@@ -47,11 +49,15 @@ drwxr-xr-x   3 marksage  staff       96 Feb 24 11:18 ..
 -rw-r--r--   1 marksage  staff      485 Feb 24 11:18 web.config
 drwxr-xr-x   5 marksage  staff      160 Feb 24 11:18 wwwroot
 Mark-Sage's-MacBook-Pro:odetofood marksage$ 
+```
 
+### Publish with runtime
+```
 dotnet publish -o ./tmp/odetofood --self-contained -r [win-x64](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog)
+```
 
-web.config
-
+### web.config file is created as part of publish and webServer command is dependent on runtime specified
+```
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <location path="." inheritInChildApplications="false">
@@ -63,7 +69,10 @@ web.config
     </system.webServer>
   </location>
 </configuration>
+```
 
+### Generate script for migration
+```
 Mark-Sage's-MacBook-Pro:OdeToFood marksage$ dotnet ef migrations script -s ./OdeToFood/OdeToFood.csproj 
 Build started...
 Build succeeded.
@@ -84,5 +93,5 @@ CREATE TABLE `Restaurants` (
 
 INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
 VALUES ('20200221174518_initialcreate', '3.1.2');
-
+```
 
